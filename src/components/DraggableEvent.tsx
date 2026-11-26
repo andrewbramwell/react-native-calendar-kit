@@ -266,7 +266,10 @@ const DraggableEventWrapper: FC<DraggableEventWrapperProps> = ({
   renderDraggableEvent,
   resources,
 }) => {
-  const [draggableDates, setDraggableDates] = useState<number[]>([]);
+  const [draggableDates, setDraggableDatesState] = useState<number[]>([]);
+  // Keep the same array when nothing changed: Reanimated 4.7 restarts the reaction below on every render, so a new [] would loop.
+  const setDraggableDates = (next: number[]) =>
+    setDraggableDatesState((prev) => (prev.length === next.length && prev.every((d, i) => d === next[i]) ? prev : next));
   const {
     dragSelectedStartUnix,
     dragSelectedDuration,

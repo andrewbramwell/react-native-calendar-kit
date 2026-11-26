@@ -8,7 +8,7 @@ import { Platform, RefreshControl, StyleSheet, View } from 'react-native';
 import {
   Gesture,
   GestureDetector,
-  ScrollView,
+  LegacyScrollView as ScrollView,
 } from 'react-native-gesture-handler';
 import Animated, { useAnimatedStyle } from 'react-native-reanimated';
 import BodyItem from './components/BodyItem';
