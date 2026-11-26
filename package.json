@@ -6,10 +6,7 @@
     "test": "jest",
     "type:check": "tsc --noEmit",
     "lint": "eslint \"**/*.{js,ts,tsx}\"",
-    "build": "bob build",
-    "release": "bob build && release-it",
-    "prepack": "cp ../../README.md ./README.md",
-    "postpack": "rm ./README.md"
+    "build": "bob build"
   },
   "main": "lib/commonjs/index",
   "module": "lib/module/index",
