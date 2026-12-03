@@ -17,6 +17,8 @@ interface CalendarListProps {
     initialScrollIndex?: number;
     pagingEnabled?: boolean;
     snapToInterval?: number;
+    /** Stop on the next page whatever the fling speed (also when paging) */
+    disableIntervalMomentum?: boolean;
     initialOffset?: number;
     snapToOffsets?: number[];
     animatedRef?: AnimatedRef<Animated.ScrollView>;

@@ -41,6 +41,8 @@ export interface CalendarContextProps {
     calendarGridWidth: number;
     columnWidth: number;
     scrollByDay: boolean;
+    /** One page per swipe (CalendarKitProps.scrollByPage) */
+    scrollByPage: boolean;
     initialOffset: number;
     isRTL: boolean;
     snapToInterval?: number;

@@ -84,6 +84,7 @@ const CalendarBody: React.FC<CalendarBodyProps> = ({
     isRTL,
     columns,
     snapToInterval,
+    scrollByPage,
     calendarListRef,
     startOffset,
     scrollVisibleHeightAnim,
@@ -382,6 +383,7 @@ const CalendarBody: React.FC<CalendarBodyProps> = ({
                       extraData={extraData}
                       inverted={isRTL}
                       snapToInterval={snapToInterval}
+                      disableIntervalMomentum={scrollByPage}
                       initialOffset={initialOffset}
                       columnsPerPage={columns}
                       renderAheadItem={pagesPerSide}

@@ -16,6 +16,8 @@ interface CalendarListViewProps {
     scrollEnabled?: boolean;
     onScroll?: any;
     snapToInterval?: number;
+    /** Stop on the next page whatever the fling speed (also when paging) */
+    disableIntervalMomentum?: boolean;
     inverted?: boolean;
     onVisibleColumnChanged?: (props: {
         index: number;

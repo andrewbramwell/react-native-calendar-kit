@@ -213,6 +213,15 @@ export interface CalendarProviderProps extends ActionsProviderProps {
      */
     scrollByDay?: boolean;
     /**
+     * One swipe turns exactly one page (`numberOfDays` days), never more: native paging, no
+     * per-day snapping (even with `scrollByDay`), and no momentum carrying a fast fling into the
+     * next page. With `scrollByDay`, pages start wherever the visible date is, so keep it a
+     * multiple of `numberOfDays` from the first date.
+     *
+     * Default: `false` (the existing behaviour)
+     */
+    scrollByPage?: boolean;
+    /**
      * First day of the week. (1 - Monday ... 7 - Sunday)
      *
      * - Default: `1` (Monday)

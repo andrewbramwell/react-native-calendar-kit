@@ -10,13 +10,16 @@ https://github.com/howljs/react-native-calendar-kit (MIT; `LICENSE` is kept unch
   `@howljs/calendar-kit@2.5.6` npm tarball exactly as published, then carries the same fixes in `src` and in both
   prebuilt `lib` builds. The app pins a commit of this branch.
 
-## Our fixes (both reported upstream)
+## Our fixes (1 and 2 reported upstream)
 
 1. **Gesture Handler 3.2+** ([#260](https://github.com/howljs/react-native-calendar-kit/issues/260)): its
    `ScrollView` wraps itself in an intercepting view, so drag to create / drag to edit never started on iOS and pinch
    lost its wiring. The timeline and the day pager use `LegacyScrollView`.
 2. **Reanimated 4.7** ([#258](https://github.com/howljs/react-native-calendar-kit/issues/258)): `DraggableEventWrapper`
    re-rendered forever while idle. It now keeps the same array when the dates haven't changed.
+3. **`scrollByPage`** (our own option, opt-in, default `false`): one swipe turns exactly one page (`numberOfDays`
+   days), never more. No per-day snapping even with `scrollByDay`, and `disableIntervalMomentum` on the day bar and
+   grid lists. The salon app uses it for 3 days and Week; without the prop the calendar behaves as before.
 
 ## Changing the fork
 
