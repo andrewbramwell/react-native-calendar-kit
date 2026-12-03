@@ -27,6 +27,8 @@ interface CalendarListViewProps {
   scrollEnabled?: boolean;
   onScroll?: any;
   snapToInterval?: number;
+  /** One page per swipe (CalendarKitProps.scrollByPage) */
+  disableIntervalMomentum?: boolean;
   inverted?: boolean;
   onVisibleColumnChanged?: (props: {
     index: number;

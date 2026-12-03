@@ -105,6 +105,7 @@ const CalendarContainer: React.ForwardRefRenderFunction<
     onPressEvent,
     numberOfDays: initialNumberOfDays = 7,
     scrollByDay: initialScrollByDay,
+    scrollByPage = false,
     scrollToNow = true,
     useHaptic = false,
     dragStep = 15,
@@ -737,8 +738,9 @@ const CalendarContainer: React.ForwardRefRenderFunction<
     }
   }, [enableResourceScroll, initialOffset, isResourceMode, offsetX]);
 
+  // scrollByPage: no per-day snapping, so the lists page natively by their width (one page).
   const snapToInterval =
-    numberOfDays > 1 && scrollByDay && !isResourceMode
+    numberOfDays > 1 && scrollByDay && !isResourceMode && !scrollByPage
       ? columnWidth
       : undefined;
 
@@ -774,6 +776,7 @@ const CalendarContainer: React.ForwardRefRenderFunction<
       calendarGridWidth,
       columnWidth,
       scrollByDay,
+      scrollByPage,
       initialOffset,
       isRTL,
       snapToInterval,
@@ -829,6 +832,7 @@ const CalendarContainer: React.ForwardRefRenderFunction<
       calendarGridWidth,
       columnWidth,
       scrollByDay,
+      scrollByPage,
       initialOffset,
       isRTL,
       snapToInterval,

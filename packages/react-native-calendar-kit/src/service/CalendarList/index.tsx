@@ -43,6 +43,8 @@ interface CalendarListProps {
   snapToInterval?: number;
   initialOffset?: number;
   snapToOffsets?: number[];
+  /** Stop on the next page whatever the fling speed (also when paging) */
+  disableIntervalMomentum?: boolean;
   animatedRef?: AnimatedRef<Animated.ScrollView>;
   onVisibleColumnChanged?: (props: {
     index: number;
@@ -119,6 +121,7 @@ export const CalendarList = React.forwardRef<
       snapToInterval,
       initialOffset,
       snapToOffsets,
+      disableIntervalMomentum,
       onVisibleColumnChanged,
       columnsPerPage,
       extraScrollData,
@@ -292,7 +295,9 @@ export const CalendarList = React.forwardRef<
         showsHorizontalScrollIndicator={false}
         showsVerticalScrollIndicator={false}
         pagingEnabled={pagingEnabled}
-        disableIntervalMomentum={!!snapToOffsets || !!snapToInterval}
+        disableIntervalMomentum={
+          !!snapToOffsets || !!snapToInterval || !!disableIntervalMomentum
+        }
         snapToInterval={snapToInterval}
         onTouchStart={onTouchStart}
         snapToOffsets={snapToOffsets}

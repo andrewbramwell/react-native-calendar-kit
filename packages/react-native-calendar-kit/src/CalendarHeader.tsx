@@ -55,6 +55,7 @@ const CalendarHeader: React.FC<CalendarHeaderProps> = ({
     calendarGridWidth,
     isRTL,
     snapToInterval,
+    scrollByPage,
     scrollByDay,
     initialOffset,
     columns,
@@ -408,6 +409,7 @@ const CalendarHeader: React.FC<CalendarHeaderProps> = ({
                   extraData={extraData}
                   inverted={isRTL}
                   snapToInterval={snapToInterval}
+                  disableIntervalMomentum={scrollByPage}
                   initialOffset={initialOffset}
                   columnsPerPage={columns}
                   extraScrollData={extraScrollData}
